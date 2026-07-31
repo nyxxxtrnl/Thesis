@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Empath-AI Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- ================= HERO ================= -->
+
+    <section class="hero">
+
+        <h1>EMPATH-AI</h1>
+
+        <h3>
+            AN INTELLIGENT MENTAL HEALTH AWARENESS ASSISTANT <br>
+            WITH DEEP LEARNING BASED EXPRESSION DETECTION <br>
+            AND STRESS MANAGEMENT
+        </h3>
+
+        <div class="flow">
+
+            <!-- Webcam -->
+
+            <div class="card webcam">
+
+                <div class="hero-placeholder" id="heroFaceTrigger">
+                    <i class="fa-solid fa-camera"></i>
+                    <p>Facial analysis ready</p>
+                </div>
+
+                <div class="camera-box">
+
+                    <h3>Webcam Input</h3>
+
+                    <p>
+                        Capturing facial expressions
+                        in real-time
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="arrow">
+                →
+            </div>
+
+            <!-- AI -->
+
+            <div class="card process">
+
+                <i class="fa-solid fa-brain"></i>
+
+                <h2>AI PROCESSING</h2>
+
+                <p>
+                    Deep Learning Model
+                </p>
+
+                <p>
+                    Analyzing facial expression
+                    and emotion
+                </p>
+
+            </div>
+
+            <div class="arrow">
+                →
+            </div>
+
+            <!-- Detection -->
+
+            <div class="card detection">
+
+                <h3>DETECTED EMOTION</h3>
+
+                        <h1 class="happy" id="detectedEmotionValue">
+                            😊 Happy
+                        </h1>
+
+                        <h4>Confidence Score</h4>
+
+                        <div class="progress">
+
+                            <div class="progress-bar"></div>
+
+                        </div>
+
+                        <span id="detectedConfidenceValue">92.4%</span>
+
+                        <h4>Stress Level</h4>
+
+                        <h2 class="low" id="detectedStressValue">
+                            Low
+                        </h2>
+
+                        <div class="recommend-box" id="detectedRecommendation">
+
+                </div>
+
+            </div>
+
+            <div class="arrow">
+                →
+            </div>
+
+            <!-- Recommendation -->
+
+            <div class="card recommend">
+
+                <i class="fa-solid fa-heart-circle-check"></i>
+
+                <h2>RECOMMENDATION</h2>
+
+                <p>
+
+                    Take a deep breath and
+                    keep up the positive
+                    mindset!
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= MAIN ================= -->
+
+    <div class="container">
+
+        <!-- Sidebar -->
+
+        <aside>
+
+            <div class="logo">
+
+                <h2>Empath-AI</h2>
+
+            </div>
+
+            <ul>
+
+                <li class="active" data-page="dashboard">
+                    <i class="fa-solid fa-house"></i>
+                    Dashboard
+                </li>
+
+                <li data-page="live-detection">
+                    <i class="fa-solid fa-camera"></i>
+                    Live Detection
+                </li>
+
+                <li data-page="stress-management">
+                    <i class="fa-solid fa-chart-column"></i>
+                    Stress Management
+                </li>
+
+                <li data-page="chatbot-assistant">
+                    <i class="fa-solid fa-robot"></i>
+                    Chatbot Assistant
+                </li>
+
+                <li data-page="resources">
+                    <i class="fa-solid fa-book"></i>
+                    Resources
+                </li>
+
+                <li data-page="history">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    History
+                </li>
+
+                <li data-page="settings">
+                    <i class="fa-solid fa-gear"></i>
+                    Settings
+                </li>
+
+            </ul>
+
+            <button class="logout">
+
+                Logout
+
+            </button>
+
+        </aside>
+
+        <!-- Content -->
+
+        <main>
+
+            <header>
+
+                <div>
+
+                    <h1>Dashboard</h1>
+
+                    <p id="dashboardGreeting">Welcome back, User!</p>
+
+                </div>
+
+                <div class="date" id="liveDateTime" aria-live="polite"></div>
+
+            </header>
+
+            <div class="page active" id="dashboardPanel">
+
+                <div class="stats">
+
+                    <div class="box">
+
+                        <h4>Current Emotion</h4>
+
+                        <h2 class="green" id="currentEmotionValue">😊 Happy</h2>
+
+                    </div>
+
+                    <div class="box">
+
+                        <h4>Confidence Score</h4>
+
+                        <h2 id="confidenceValueDashboard">92.4%</h2>
+
+                    </div>
+
+                    <div class="box">
+
+                        <h4>Stress Level</h4>
+
+                        <h2 class="blue" id="stressLevelValue">Low</h2>
+
+                    </div>
+
+                    <div class="box">
+
+                        <h4>Session Time</h4>
+
+                        <h2 id="timer">00:00:00</h2>
+
+                    </div>
+
+                </div>
+
+                <div class="charts">
+
+                    <div class="chart">
+
+                        <h3>Emotion History</h3>
+
+                        <canvas id="emotionChart"></canvas>
+
+                    </div>
+
+                    <div class="chart">
+
+                        <h3>Stress Level History</h3>
+
+                        <canvas id="stressChart"></canvas>
+
+                    </div>
+
+                </div>
+
+                <div class="bottom">
+
+                    <div class="recommendation">
+
+                        <h3>Personalized Recommendation</h3>
+
+                        <div class="icon-circle">
+                            <i class="fa-solid fa-heart-pulse"></i>
+                        </div>
+
+                        <h2>Great Job!</h2>
+
+                        <p>
+                            You seem to be doing well. Continue mindfulness exercises every day.
+                        </p>
+
+                        <button data-target="stress-management">
+                            View Activities
+                        </button>
+
+                    </div>
+
+                    <div class="summary">
+
+                        <h3>Session Summary</h3>
+
+                        <p>Emotions Detected: <b>12</b></p>
+
+                        <p>Average Stress: <b>Low</b></p>
+
+                        <p>Recommendations: <b>3</b></p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="page" id="liveDetectionPanel">
+                <div class="panel-card">
+                    <h2><i class="fa-solid fa-camera"></i> Live Detection</h2>
+                    <p>Real-time emotion monitoring and posture awareness are active.</p>
+
+                    <div class="panel-grid">
+                        <div class="panel-visual">
+                            <div class="camera-placeholder" id="cameraPlaceholder">
+                                <video id="cameraVideo" playsinline autoplay muted style="display:none;"></video>
+                                <i class="fa-solid fa-video"></i>
+                                <p>Camera feed is ready</p>
+                                <div class="camera-message" id="cameraMessage"></div>
+                            </div>
+                        </div>
+
+                        <div class="panel-details">
+                            <div class="metric-card">
+                                <span>Detected Mood</span>
+                                <strong id="liveMood">Calm & Focused</strong>
+                            </div>
+                            <div class="metric-card">
+                                <span>Confidence</span>
+                                <strong id="liveConfidence">94%</strong>
+                            </div>
+                            <div class="metric-card">
+                                <span>Mood Category</span>
+                                <strong id="liveCategory">Positive</strong>
+                            </div>
+                            <div class="metric-card">
+                                <span>Reminder</span>
+                                <strong id="liveReminder">Take a short break</strong>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="action-row">
+                        <button id="detectAgainBtn" class="ghost-btn">Detect Again</button>
+                    </div>
+                    <p class="camera-result-note" id="liveInfoNote">Point your face toward the camera and wait for the analysis.</p>
+                </div>
+            </div>
+
+            <div class="page" id="stressPanel">
+                <div class="panel-card">
+                    <h2><i class="fa-solid fa-chart-column"></i> Stress Management</h2>
+                    <p>Choose a calming activity to support your current state.</p>
+
+                    <div class="resource-grid">
+                        <div class="resource-card accent">
+                            <h3>Breathing</h3>
+                            <p>Try 4 counts in, 4 counts hold, 6 out.</p>
+                        </div>
+                        <div class="resource-card">
+                            <h3>Stretch</h3>
+                            <p>Loosen your shoulders and neck for 2 minutes.</p>
+                        </div>
+                        <div class="resource-card">
+                            <h3>Music</h3>
+                            <p>Play soft instrumental sounds to reset your focus.</p>
+                        </div>
+                        <div class="resource-card">
+                            <h3>Walk</h3>
+                            <p>Take a quick walk to reduce tension.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page" id="chatbotPanel">
+                <div class="panel-card">
+                    <h2><i class="fa-solid fa-robot"></i> Chatbot Assistant</h2>
+                    <p>Talk with your support assistant anytime you need guidance.</p>
+
+                    <div class="chat-window" id="chatMessages">
+                        <div class="chat-bubble bot">Hello! I’m here to help you feel better.</div>
+                    </div>
+
+                    <div class="chat-input-area">
+                        <div class="chat-options" id="chatOptions"></div>
+                        <div class="chat-input-row">
+                            <input id="chatInput" type="text" placeholder="Type your message...">
+                            <button id="chatSendBtn" type="button">Send</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page" id="resourcesPanel">
+                <div class="panel-card">
+                    <h2><i class="fa-solid fa-book"></i> Resources</h2>
+                    <p>Helpful tools and reading material for self-care and awareness.</p>
+
+                    <div class="resource-grid">
+                        <div class="resource-card">
+                            <h3>Mindfulness Guide</h3>
+                            <p>Simple steps to build calm habits every day.</p>
+                        </div>
+                        <div class="resource-card">
+                            <h3>Sleep Support</h3>
+                            <p>Tips for improving rest and reducing stress.</p>
+                        </div>
+                        <div class="resource-card">
+                            <h3>Emergency Help</h3>
+                            <p>Useful contacts and support resources if needed.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page" id="historyPanel">
+                <div class="panel-card">
+                    <h2><i class="fa-solid fa-clock-rotate-left"></i> History</h2>
+                    <p>Your recent sessions and emotional trends are listed here.</p>
+
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <strong>Today</strong>
+                            <span>Calm session • 18 minutes</span>
+                        </div>
+                        <div class="timeline-item">
+                            <strong>Yesterday</strong>
+                            <span>Stress check • 12 minutes</span>
+                        </div>
+                        <div class="timeline-item">
+                            <strong>2 days ago</strong>
+                            <span>Reflection activity • 10 minutes</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page" id="settingsPanel">
+                <div class="panel-card">
+                    <h2><i class="fa-solid fa-gear"></i> Settings</h2>
+                    <p>Adjust your personal preferences and reminders.</p>
+
+                    <div class="setting-row">
+                        <span>Enable live notifications</span>
+                        <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+                    </div>
+                    <div class="setting-row">
+                        <span>Daily reminder</span>
+                        <label class="switch"><input type="checkbox"><span class="slider"></span></label>
+                    </div>
+                    <div class="setting-row">
+                        <span>Theme</span>
+                        <button class="ghost-btn" id="themeToggleBtn">Dark mode</button>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
